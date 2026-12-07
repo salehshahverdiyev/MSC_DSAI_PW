@@ -1,0 +1,28 @@
+{
+  "head": "e68128b37d8109da2ef8ca2252f18f0bbf24ba17",
+  "status": "## main...origin/main\n M README.md\n M RUN.txt\n M bfs_visualizations/brainlinks_sample.svg\n M t10/README.md\n M t10/bfs.py\n M t10/demo.py\n M t10/graph.py\n M t10/queues.py\n M t10/real_demo.py\n M t10/tests/test_evidence.py\n?? bfs_visualizations/synthetic_binary_tree.svg\n?? bfs_visualizations/synthetic_grid_5x8.svg\n?? bfs_visualizations/synthetic_path.svg\n?? bfs_visualizations/synthetic_star.svg\n?? t10/benchmark.py\n?? t10/frontier.py\n?? t10/tests/test_benchmark.py\n?? t10/tests/test_frontier.py\n?? t10/tests/test_workloads.py\n?? t10/workloads.py\n",
+  "files": {
+    "t10/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "t10/benchmark.py": "bf51af84e4468a4b62313ee36019f1325c20731f80c913ae6be3076185cee21f",
+    "t10/bfs.py": "d0649561c5ac21e01be0b5b7e9d71441928542a8c3e79927f43cba84fc1be1a9",
+    "t10/demo.py": "89ba33dd04d3ea4198d2e5f444ee17586955992cb06a2582d61d520549c69c52",
+    "t10/frontier.py": "49fd73070aeda9401538e05a150a0efc1640403a3531b146164bba9c5476f55e",
+    "t10/graph.py": "b5895943fca271555ce4a94bca2e3684d0ce788ed99a7452040e06c62fd464fa",
+    "t10/queues.py": "ab0e47b0bec3569dff159486b3a7e798a76b5e1362325f70eeb7cf822ddd2b83",
+    "t10/real_demo.py": "c204a737358d1ec31103f608e584dbf4b24e5f5958e5cc0e7634c5eb5ce2100c",
+    "t10/tests/test_basic.py": "4f2182afe14e5fcb780d9ce07fc7d7de74a82516bdf229dde36c8167ba5e6421",
+    "t10/tests/test_benchmark.py": "e19c04249762bacb86a335374a41c2bd9de2f0630ad529a31b87f1d8e597ec57",
+    "t10/tests/test_evidence.py": "94d173b17ffe15bf0083462cae4722b198be822d36d88ab6e91853453b0ff699",
+    "t10/tests/test_frontier.py": "adc95ab0397de16a40088b1e7eb1c7fadec3409b07a527a1f223d3a6cc6a1ec4",
+    "t10/tests/test_workloads.py": "3395a1a91f186a42c87961631391c55486bd0ed1854653dc0843503597595f9f",
+    "t10/workloads.py": "18f59710a6eb9674f5e11047bd85237925b7e5f2879d630cf83ceed9c8d03ee0",
+    "README.md": "242b2d1a717a5333db3992b32c90e381deecf82fec562c53e2932ebf19c0e6e8",
+    "RUN.txt": "b3c5953a3b964b7bf8fcaee23c04bb3189d52a9e828ddcc198a68fa4863a198b",
+    ".gitignore": "de35f50d4cca1f433209a95f46a0e095876d530fc015dd6c79cc9c36bb515f0d"
+  },
+  "datasets": {
+    "brainlinks.dat": "553dcd4fa4d40fde2bfb1ac81a5a7abfaf34303bf4dc6346d031c24c893ebe9a",
+    "data\\raw\\email-Eu-core.txt.gz": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f"
+  },
+  "free_bytes": 252347006976
+}

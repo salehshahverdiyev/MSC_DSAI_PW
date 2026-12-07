@@ -1,0 +1,477 @@
+{
+  "python_version": "3.15.2",
+  "implementation": "CPython",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "git_commit": "e68128b37d8109da2ef8ca2252f18f0bbf24ba17",
+  "git_dirty": true,
+  "git_status": "M README.md\n M RUN.txt\n M bfs_visualizations/brainlinks_sample.svg\n M t10/README.md\n M t10/bfs.py\n M t10/demo.py\n M t10/graph.py\n M t10/queues.py\n M t10/real_demo.py\n M t10/tests/test_evidence.py\n?? bfs_visualizations/synthetic_binary_tree.svg\n?? bfs_visualizations/synthetic_grid_5x8.svg\n?? bfs_visualizations/synthetic_path.svg\n?? bfs_visualizations/synthetic_star.svg\n?? t10/benchmark.py\n?? t10/frontier.py\n?? t10/tests/test_benchmark.py\n?? t10/tests/test_frontier.py\n?? t10/tests/test_workloads.py\n?? t10/workloads.py",
+  "timer": "QueryPerformanceCounter()",
+  "timer_resolution_seconds": 1e-07,
+  "parameters": {
+    "workloads": [
+      "path-256",
+      "star-256",
+      "binary-tree-256",
+      "path-1024",
+      "star-1024",
+      "binary-tree-1024",
+      "path-4096",
+      "star-4096",
+      "binary-tree-4096",
+      "grid-16x16",
+      "grid-32x32",
+      "grid-64x64",
+      "snap",
+      "brainlinks"
+    ],
+    "queues": [
+      "ShiftingArrayQueue",
+      "LinkedListQueue",
+      "CircularArrayQueue",
+      "IncrementalCircularArrayQueue"
+    ],
+    "algorithms": [
+      "single",
+      "multi"
+    ],
+    "modes": [
+      "batch",
+      "bfs",
+      "latency",
+      "memory",
+      "traced",
+      "frontier"
+    ],
+    "repetitions": 5,
+    "warmups": 2,
+    "output_dir": "benchmarks\\results\\final\\matrix",
+    "quick": false,
+    "list": false
+  },
+  "datasets": {
+    "snap": {
+      "path": "data\\raw\\email-Eu-core.txt.gz",
+      "sha256": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f",
+      "vertices": 1005,
+      "edges": 25571,
+      "rows": 25571,
+      "single_original_id": 160,
+      "multi_original_ids": [
+        160,
+        82,
+        121,
+        107
+      ]
+    },
+    "brainlinks": {
+      "path": "brainlinks.dat",
+      "sha256": "553dcd4fa4d40fde2bfb1ac81a5a7abfaf34303bf4dc6346d031c24c893ebe9a",
+      "vertices": 10000,
+      "edges": 957853,
+      "rows": 1960108,
+      "single_original_id": 152,
+      "multi_original_ids": [
+        152,
+        1660,
+        171,
+        1704
+      ]
+    }
+  },
+  "cases": [
+    {
+      "workload": "path-256",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 1,
+      "trace_sha256": "9910e1c3cf7c6d17d342aaf13a4025e709e711b20e21f87f85ad9962835f17f5"
+    },
+    {
+      "workload": "path-256",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        85,
+        170,
+        255
+      ],
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 6,
+      "trace_sha256": "e05e6dd89c26f984ea91930cd09bd3cb08306c1e446585b5572c3b542a8d951e"
+    },
+    {
+      "workload": "star-256",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 255,
+      "trace_sha256": "1c71335d7cecaaf221d1958ec3dee37c2d5ba651f894386b06c0157afdd2e365"
+    },
+    {
+      "workload": "star-256",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 255,
+      "trace_sha256": "6486d9113e2e44e4a3abf8f94e3a9bbdf7d54c5f524dfec7894f8bd91d57271c"
+    },
+    {
+      "workload": "binary-tree-256",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 128,
+      "trace_sha256": "f02adf417403ff388748dd440a2c4c96c2d109f0781715cc106de5798dea37fc"
+    },
+    {
+      "workload": "binary-tree-256",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        255
+      ],
+      "vertices": 256,
+      "adjacency_entries": 510,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 126,
+      "trace_sha256": "29fc24f91deaa215594dbec7ee9d0b50c8cbdd780425224471448f1a8727863c"
+    },
+    {
+      "workload": "path-1024",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 1,
+      "trace_sha256": "b83163f528615edb4178a8eb55253809eaf18138c12f916c0825d3db79f0f336"
+    },
+    {
+      "workload": "path-1024",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        341,
+        682,
+        1023
+      ],
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 6,
+      "trace_sha256": "509d01472415cb8cda30f9c2543f31f0d680c7d44fc876dd1a6d68dff4ac4abe"
+    },
+    {
+      "workload": "star-1024",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 1023,
+      "trace_sha256": "cde5a2ba5a995e233d53b6d631bc1cfa8168716f49ac3e32822e0d0b6c05350d"
+    },
+    {
+      "workload": "star-1024",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 1023,
+      "trace_sha256": "fb0f3b443f43ee854d6323e00a1d4256f6c50cf6d0571f39a0b6dc883e5c262c"
+    },
+    {
+      "workload": "binary-tree-1024",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 512,
+      "trace_sha256": "121db774a626f23e6d980c884a0ebb82ad1b498104e3317dc42871acc2b5f1bd"
+    },
+    {
+      "workload": "binary-tree-1024",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        1023
+      ],
+      "vertices": 1024,
+      "adjacency_entries": 2046,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 508,
+      "trace_sha256": "a2a23646575eaee3bb1d3124fee7ad07f2224aac6c9317574c21faa8804a8064"
+    },
+    {
+      "workload": "path-4096",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 1,
+      "trace_sha256": "3b2cf041b9a73baa20c939b1812e5b9bd87b5026875f860f86e83e670785c9c3"
+    },
+    {
+      "workload": "path-4096",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1365,
+        2730,
+        4095
+      ],
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 6,
+      "trace_sha256": "92e8ef3b3c1f77e20d6bb11ee00d642acd7b1e178dc1cf2ab0f16ac8bb757552"
+    },
+    {
+      "workload": "star-4096",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 4095,
+      "trace_sha256": "955196546f9d52339187204bd855d0538b85bdebf563931699e8ce2f765b265d"
+    },
+    {
+      "workload": "star-4096",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 4095,
+      "trace_sha256": "5e8a34ff2493fe88901ce5ff81779006de514176f4e3cb593db6528eda565a4c"
+    },
+    {
+      "workload": "binary-tree-4096",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 2048,
+      "trace_sha256": "dae6bb5c5665c7db5d4f9bebdf13ff14f58db6f06dffb2696da8b4902b11287b"
+    },
+    {
+      "workload": "binary-tree-4096",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        1,
+        2,
+        4095
+      ],
+      "vertices": 4096,
+      "adjacency_entries": 8190,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 2040,
+      "trace_sha256": "f7322eaf6f061f17f21a4da67f3fd218523e26c20cea26ae6fec484d417bd704"
+    },
+    {
+      "workload": "grid-16x16",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 256,
+      "adjacency_entries": 960,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 16,
+      "trace_sha256": "eac185c5510295744836eccf7a623388216c35559952ad2d3a3b138c9d0c5680"
+    },
+    {
+      "workload": "grid-16x16",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        15,
+        240,
+        255
+      ],
+      "vertices": 256,
+      "adjacency_entries": 960,
+      "operations": 512,
+      "visited": 256,
+      "peak_queue": 32,
+      "trace_sha256": "d64a319b721fefa6121cdeb5222e0da0fea026a728796a5ac95458f044be244f"
+    },
+    {
+      "workload": "grid-32x32",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 1024,
+      "adjacency_entries": 3968,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 32,
+      "trace_sha256": "26aea64d279e16dbe410bd6897cb3b632ff8b0506f8d92ecd7593c89cc176210"
+    },
+    {
+      "workload": "grid-32x32",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        31,
+        992,
+        1023
+      ],
+      "vertices": 1024,
+      "adjacency_entries": 3968,
+      "operations": 2048,
+      "visited": 1024,
+      "peak_queue": 64,
+      "trace_sha256": "1df6ae57b966001094bc895dbe17b4aa91b8a11cdbd7c376e317ada702933a78"
+    },
+    {
+      "workload": "grid-64x64",
+      "algorithm": "single",
+      "sources": 0,
+      "vertices": 4096,
+      "adjacency_entries": 16128,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 64,
+      "trace_sha256": "ff3847be50bb861d94b19ec935d473ba743d709a7c1a0c71ffda90fb95c465e0"
+    },
+    {
+      "workload": "grid-64x64",
+      "algorithm": "multi",
+      "sources": [
+        0,
+        63,
+        4032,
+        4095
+      ],
+      "vertices": 4096,
+      "adjacency_entries": 16128,
+      "operations": 8192,
+      "visited": 4096,
+      "peak_queue": 128,
+      "trace_sha256": "47140dfc03f1484642bde343680a62ea0ade786bb4f06d2635f91115b59f9209"
+    },
+    {
+      "workload": "snap",
+      "algorithm": "single",
+      "sources": 160,
+      "vertices": 1005,
+      "adjacency_entries": 25571,
+      "operations": 1930,
+      "visited": 965,
+      "peak_queue": 685,
+      "trace_sha256": "1d888f3720e1270f610206141584e88f15bc74367866733fb4a6a2865efde9c0"
+    },
+    {
+      "workload": "snap",
+      "algorithm": "multi",
+      "sources": [
+        160,
+        82,
+        121,
+        107
+      ],
+      "vertices": 1005,
+      "adjacency_entries": 25571,
+      "operations": 1930,
+      "visited": 965,
+      "peak_queue": 698,
+      "trace_sha256": "4ce2349e968a1a288357d8e6025700f6290d34d2241b2c019ca8baf533cc06c7"
+    },
+    {
+      "workload": "brainlinks",
+      "algorithm": "single",
+      "sources": 152,
+      "vertices": 10000,
+      "adjacency_entries": 957853,
+      "operations": 20000,
+      "visited": 10000,
+      "peak_queue": 8364,
+      "trace_sha256": "fadc8a8dbed6391e0eed68af75e02e35f8b660e2e989b278cc1ad6757a504e9d"
+    },
+    {
+      "workload": "brainlinks",
+      "algorithm": "multi",
+      "sources": [
+        152,
+        1660,
+        171,
+        1704
+      ],
+      "vertices": 10000,
+      "adjacency_entries": 957853,
+      "operations": 20000,
+      "visited": 10000,
+      "peak_queue": 8354,
+      "trace_sha256": "5136f3a548e04ab23e2312714c42de79f896defd81c14d5bc30524f07d84ec82"
+    }
+  ],
+  "skipped": [],
+  "frontier_alignment": "same invocation and trace; fresh work replays checked for equality",
+  "source_sha256": {
+    "t10\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "t10\\benchmark.py": "bf51af84e4468a4b62313ee36019f1325c20731f80c913ae6be3076185cee21f",
+    "t10\\bfs.py": "d0649561c5ac21e01be0b5b7e9d71441928542a8c3e79927f43cba84fc1be1a9",
+    "t10\\demo.py": "89ba33dd04d3ea4198d2e5f444ee17586955992cb06a2582d61d520549c69c52",
+    "t10\\frontier.py": "49fd73070aeda9401538e05a150a0efc1640403a3531b146164bba9c5476f55e",
+    "t10\\graph.py": "b5895943fca271555ce4a94bca2e3684d0ce788ed99a7452040e06c62fd464fa",
+    "t10\\queues.py": "ab0e47b0bec3569dff159486b3a7e798a76b5e1362325f70eeb7cf822ddd2b83",
+    "t10\\real_demo.py": "c204a737358d1ec31103f608e584dbf4b24e5f5958e5cc0e7634c5eb5ce2100c",
+    "t10\\workloads.py": "18f59710a6eb9674f5e11047bd85237925b7e5f2879d630cf83ceed9c8d03ee0"
+  },
+  "gc_policy": "cyclic GC disabled during timing and traced replay",
+  "queue_order": "rotate left by zero-based run index including warmups"
+}

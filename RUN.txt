@@ -46,7 +46,7 @@ Counters report executed shifts/copies, resize events, occupancy and capacities;
 they are not timing or memory benchmarks. The current checkout has no docs/ folder.
 
 The real-data demo compares four independent synthetic shapes (40-vertex Path,
-Star, Binary tree, Grid 5x8) and a genuine directed Brainlinks edge sample.
+Star, Binary tree, Grid 5x8) and a supplementary directed Brainlinks edge sample.
 Synthetic vertices use ordinary 0-based labels; only the real sample uses
 original Brainlinks IDs. Default: first 40 unique edges (40 vertices).
 The local file has 1,960,108 rows, 957,853 unique directed edges, 10,000 vertices.
@@ -57,5 +57,73 @@ skips file generation. The existing measure_bfs helper remains available for
 illustrative whole-run time and traced memory, not single-operation benchmarks.
 Graph storage is O(V + E). BFS has O(V) auxiliary space; O(V + E) traversal time
 assumes constant-time queue operations and does not cover shifting-queue work.
-Incremental pending-buffer growth can copy all pending items in one operation;
-worst-case O(1) has not been established.
+Incremental growth copies at most one old item per enqueue and none per dequeue.
+Python list initialization and release can still take capacity-dependent time.
+
+
+Phase 2 real-world workload: Stanford SNAP email-Eu-core
+Dataset page: https://snap.stanford.edu/data/email-Eu-core.html
+Official edge file: https://snap.stanford.edu/data/email-Eu-core.txt.gz
+Download in PowerShell from the repository root, or save the official archive
+from a browser at the same path. The Python loader reads gzip directly.
+  New-Item -ItemType Directory -Force data/raw | Out-Null
+  if (!(Test-Path data/raw/email-Eu-core.txt.gz)) { Invoke-WebRequest -Uri https://snap.stanford.edu/data/email-Eu-core.txt.gz -OutFile data/raw/email-Eu-core.txt.gz }
+  Get-FileHash -Algorithm SHA256 data/raw/email-Eu-core.txt.gz
+  python -m unittest discover -s t10/tests -p test_workloads.py -v
+Verified gzip SHA256:
+  4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f
+Loaded: 1005 vertices (IDs 0 through 1004), 25571 unique directed edges,
+0 duplicate rows, 642 self-loops retained. No sampling or reverse edges.
+Source selection uses descending outdegree with ascending original ID for ties:
+single source 160, multi-source (160, 82, 121, 107).
+Academic references listed by SNAP:
+  H. Yin, A. R. Benson, J. Leskovec, D. F. Gleich, Local Higher-order
+  Graph Clustering, KDD 2017.
+  J. Leskovec, J. Kleinberg, C. Faloutsos, Graph Evolution: Densification
+  and Shrinking Diameters, ACM TKDD 1(1), 2007.
+The archive stays in ignored data/raw/. The full SNAP test skips if absent.
+
+Supplementary Brainlinks provenance:
+The checked-in brainlinks.dat matches the member of the Quantware Library
+QNR15 archive byte for byte.
+  https://www.quantware.ups-tlse.fr/QWLIB/
+  https://www.quantware.ups-tlse.fr/QWLIB/brainlinks.tgz
+  SHA256 553dcd4fa4d40fde2bfb1ac81a5a7abfaf34303bf4dc6346d031c24c893ebe9a
+E. M. Izhikevich generated the links from a brain model used by
+D. L. Shepelyansky and O. V. Zhirov, Towards Google matrix of brain,
+Phys. Lett. A 374, 3206 (2010), https://arxiv.org/abs/1002.4583.
+This is a simulated network. Redistribution permission remains unverified.
+The existing Brainlinks loader uses the published column order as source then
+target, retains self-loops and collapses repeated ordered pairs.
+
+
+Phase 3 benchmarks (run from repository root; use a fresh output directory):
+  python -m t10.benchmark --list
+  python -m t10.benchmark --quick --output-dir benchmarks/results/smoke
+  python -m t10.benchmark --workloads star-256,snap --repetitions 4 --warmups 1 --output-dir benchmarks/results/preliminary
+  python -m t10.benchmark --workloads brainlinks --algorithms single --modes bfs --repetitions 1 --warmups 0 --output-dir benchmarks/results/brainlinks-check
+Mode selection: batch,bfs,latency,memory,traced. Queue selection uses exact
+class names. Missing datasets appear in skipped.csv. Results under
+benchmarks/results/ are ignored by Git.
+See t10/README.md for timer and memory methodology, units, CSV definitions,
+and interpretation limits. Keep metadata.json with the raw trial files.
+
+
+Phase 4 preliminary frontier analysis (use a fresh output directory):
+  python -B -m t10.benchmark --workloads path-256,star-4096,binary-tree-1024,grid-32x32,snap --algorithms single,multi --modes frontier,latency,memory,traced --warmups 1 --repetitions 3 --output-dir benchmarks/results/phase4-preliminary
+Use --modes frontier for work alone. Add latency to produce the joined CSV
+and event summaries. These joins use only traces from the same invocation.
+
+
+Phase 6 figures, from the repository root (no benchmark re-execution):
+  .venv/Scripts/python.exe -m pip install matplotlib==3.11.2
+  .venv/Scripts/python.exe -B -m t10.plot_results --input-dir benchmarks/results/final --output-dir benchmarks/results/final/figures
+  python -B -m unittest discover -s t10/tests -v
+Matplotlib is only needed for plotting. Keep matrix/, summary/, and
+source-manifest.json together. Figure inventory and exception CSV are in
+the plotting output directory. Findings: t10/FINDINGS.md.
+
+
+Phase 7 handoff: see submission/README.md for the exact dataset, tests,
+validation, and plotting commands. The compact results are under
+submission/results/. Full raw results remain ignored under benchmarks/results/.

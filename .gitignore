@@ -2,6 +2,7 @@
 *.md
 !README.md
 !t10/README.md
+!t10/FINDINGS.md
 
 # Private instructions, prompts, study notes and project state
 .codex-local/
@@ -67,3 +68,10 @@ benchmarks/results/
 benchmarks/*.csv
 benchmarks/*.json
 slides/plots/
+
+# Curated T10 submission documentation and compact evidence
+!submission/*.md
+!submission/results/**/*.csv
+!submission/results/**/*.json
+!submission/results/source-snapshot/**/*.md
+!submission/results/source-snapshot/.gitignore

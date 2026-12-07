@@ -1,4 +1,4 @@
-"""Compare BFS correctness and algorithmic work on synthetic and real graphs."""
+"""Compare BFS correctness and algorithmic work on synthetic workloads and a local edge list."""
 import argparse
 import math
 from pathlib import Path
@@ -12,7 +12,6 @@ from .queues import BASELINE_QUEUES
 
 
 def measure_bfs(graph, queue_class, start=0):
-    """Return BFS output, elapsed seconds, peak traced bytes, and counters."""
     tracemalloc.start()
     started = perf_counter()
     distances, stats = bfs(graph, start, queue_class, with_stats=True)
@@ -25,7 +24,6 @@ def measure_bfs(graph, queue_class, start=0):
 
 
 def graph_positions(graph, layout, width, height):
-    """Return readable SVG coordinates for a known graph layout."""
     count = len(graph)
     positions = {}
     if layout == "path":
@@ -78,7 +76,6 @@ def graph_positions(graph, layout, width, height):
 
 def write_svg(graph, distances, labels, output, title="BFS graph",
               layout="circular"):
-    """Write a dependency-free SVG using a layout suited to the graph shape."""
     width, height = 1200, 760
     positions = graph_positions(graph, layout, width, height)
     count = len(graph)
@@ -119,7 +116,6 @@ def write_svg(graph, distances, labels, output, title="BFS graph",
 
 
 def run_case(name, graph, expected):
-    """Compare every queue using existing algorithmic work counters."""
     edge_count = sum(len(neighbors) for neighbors in graph)
     print(f"\n{name} (V={len(graph)}, E={edge_count}, source=0)")
     print(f"{'Queue':30} {'Result':6} {'Visited':>8} {'Peak queue':>10} "
@@ -138,7 +134,6 @@ def run_case(name, graph, expected):
 
 
 def synthetic_shapes():
-    """Return four synthetic workloads, independent of the real edge sample."""
     count = 40
     shapes = (
         ("Synthetic Path", path_graph(count)),
@@ -183,11 +178,11 @@ def main():
     print("\nBrainlinks sample metadata: "
           "{rows} rows read, {edges} unique edges, {vertices} vertices".format(**summary))
     expected = bfs(graph, 0, BASELINE_QUEUES[0])
-    run_case("Real Brainlinks directed edge sample", graph, expected)
+    run_case("Supplementary Brainlinks directed edge sample", graph, expected)
     output = Path(args.output_dir) / "brainlinks_sample.svg"
     if not args.no_svg:
         write_svg(graph, expected, summary["labels"], output,
-                  "Real Brainlinks directed edge sample", "circular")
+                  "Supplementary Brainlinks directed edge sample", "circular")
         visualizations.append(output)
     if visualizations:
         print("  graph visualizations:")

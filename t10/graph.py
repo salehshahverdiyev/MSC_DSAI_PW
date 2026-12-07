@@ -1,5 +1,6 @@
 """Build synthetic graphs and load C. elegans as plain adjacency lists."""
 from pathlib import Path
+import gzip
 import hashlib
 import math
 
@@ -113,32 +114,46 @@ def load_brainlinks(filename, edge_limit=100):
     if type(edge_limit) is not int or edge_limit < 1:
         raise ValueError("edge_limit must be a positive integer")
 
+    with Path(filename).open(encoding="ascii") as stream:
+        return _load_directed_edges(stream, edge_limit=edge_limit)
+
+
+def load_email_eu_core(filename):
+    """Load all SNAP sender-to-recipient edges from the official gzip or plain text."""
+    path = Path(filename)
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="ascii") as stream:
+            return _load_directed_edges(stream, skip_comments=True)
+    with path.open(encoding="ascii") as stream:
+        return _load_directed_edges(stream, skip_comments=True)
+
+
+def _load_directed_edges(stream, edge_limit=None, skip_comments=False):
     edges = []
     seen = set()
     rows = 0
     duplicates = 0
-    with Path(filename).open(encoding="ascii") as stream:
-        for number, line in enumerate(stream, 1):
-            if len(edges) >= edge_limit:
-                break
-            if not line.strip():
-                continue
-            fields = line.split()
-            if len(fields) != 2:
-                raise ValueError(f"line {number}: expected two columns")
-            try:
-                source, target = (int(value) for value in fields)
-            except ValueError as error:
-                raise ValueError(f"line {number}: vertex IDs must be integers") from error
-            if source < 0 or target < 0:
-                raise ValueError(f"line {number}: vertex IDs must be nonnegative")
-            rows += 1
-            edge = (source, target)
-            if edge in seen:
-                duplicates += 1
-                continue
-            seen.add(edge)
-            edges.append(edge)
+    for number, line in enumerate(stream, 1):
+        if edge_limit is not None and len(edges) >= edge_limit:
+            break
+        if not line.strip() or (skip_comments and line.lstrip().startswith("#")):
+            continue
+        fields = line.split()
+        if len(fields) != 2:
+            raise ValueError(f"line {number}: expected two columns")
+        try:
+            source, target = (int(value) for value in fields)
+        except ValueError as error:
+            raise ValueError(f"line {number}: vertex IDs must be integers") from error
+        if source < 0 or target < 0:
+            raise ValueError(f"line {number}: vertex IDs must be nonnegative")
+        rows += 1
+        edge = (source, target)
+        if edge in seen:
+            duplicates += 1
+            continue
+        seen.add(edge)
+        edges.append(edge)
 
     if not edges:
         raise ValueError("dataset contains no connection rows")

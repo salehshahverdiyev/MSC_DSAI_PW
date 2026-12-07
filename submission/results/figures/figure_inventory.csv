@@ -1,0 +1,27 @@
+filename,purpose,data_source,recommended_use
+01_mixed_synthetic.png,Mixed replay scaling,summary/case_queue_summary.csv,Average performance
+01_mixed_synthetic.svg,Mixed replay scaling,summary/case_queue_summary.csv,Average performance
+02_homogeneous_batches.png,Fill and drain microbenchmarks,summary/case_queue_summary.csv,Method and baseline costs
+02_homogeneous_batches.svg,Fill and drain microbenchmarks,summary/case_queue_summary.csv,Method and baseline costs
+03_whole_bfs_synthetic.png,Whole-BFS elapsed time scaling,summary/case_queue_summary.csv,End-to-end performance
+03_whole_bfs_synthetic.svg,Whole-BFS elapsed time scaling,summary/case_queue_summary.csv,End-to-end performance
+04_individual_latency_synthetic.png,Synthetic individual latency tails,summary/pooled_operation_latency.csv,"Median, p99, and observed maximum"
+04_individual_latency_synthetic.svg,Synthetic individual latency tails,summary/pooled_operation_latency.csv,"Median, p99, and observed maximum"
+05_directed_timing.png,Separate SNAP and Brainlinks timing panels,summary/case_queue_summary.csv,Real-world and supplementary comparison
+05_directed_timing.svg,Separate SNAP and Brainlinks timing panels,summary/case_queue_summary.csv,Real-world and supplementary comparison
+06_directed_latency.png,SNAP and Brainlinks latency by operation,summary/pooled_operation_latency.csv,Directed graph latency tails
+06_directed_latency.svg,SNAP and Brainlinks latency by operation,summary/pooled_operation_latency.csv,Directed graph latency tails
+07_star_frontier.png,Star 4096 aligned timeline and array slots,matrix/latency_work.csv,Frontier and resizing explanation
+07_star_frontier.svg,Star 4096 aligned timeline and array slots,matrix/latency_work.csv,Frontier and resizing explanation
+08_brainlinks_frontier.png,Full Brainlinks aligned timeline and array slots,matrix/latency_work.csv,Supplementary trace and migration
+08_brainlinks_frontier.svg,Full Brainlinks aligned timeline and array slots,matrix/latency_work.csv,Supplementary trace and migration
+09_growth_events.png,All growth observations and occupancy matches,matrix/growth_comparison.csv,Resize latency comparisons
+09_growth_events.svg,All growth observations and occupancy matches,matrix/growth_comparison.csv,Resize latency comparisons
+10_shifting_occupancy.png,Shifting dequeue latency and exact shifts,matrix/latency_work.csv; matrix/dequeue_correlations.csv,Occupancy versus linear shifts
+10_shifting_occupancy.svg,Shifting dequeue latency and exact shifts,matrix/latency_work.csv; matrix/dequeue_correlations.csv,Occupancy versus linear shifts
+11_memory_overview.png,"Peak, drained, and traced peak memory",summary/case_queue_summary.csv,Memory scope and retention
+11_memory_overview.svg,"Peak, drained, and traced peak memory",summary/case_queue_summary.csv,Memory scope and retention
+12_matched_occupancy_memory.png,Structural bytes per live element,summary/matched_bfs_occupancy_memory.csv,Memory at identical queue size
+12_matched_occupancy_memory.svg,Structural bytes per live element,summary/matched_bfs_occupancy_memory.csv,Memory at identical queue size
+13_source_comparison.png,Multi-source versus single-source ratios,summary/case_queue_summary.csv; summary/pooled_operation_latency.csv,Source policy and workload effects
+13_source_comparison.svg,Multi-source versus single-source ratios,summary/case_queue_summary.csv; summary/pooled_operation_latency.csv,Source policy and workload effects

@@ -32,12 +32,27 @@ def reference_distances(graph, start):
     return distances
 
 
+def reference_bfs_order(graph, start):
+    seen = {start}
+    pending = deque([start])
+    order = []
+    while pending:
+        vertex = pending.popleft()
+        order.append(vertex)
+        for neighbor in graph[vertex]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                pending.append(neighbor)
+    return order
+
+
 class EvidenceTests(unittest.TestCase):
     def test_differential_fifo(self):
         for cls in BASELINE_QUEUES:
             rng = random.Random(20261103)
             queue, reference = cls(), deque()
             for _ in range(1500):
+                before = queue.copied_elements
                 if rng.random() < 0.58:
                     value = rng.choice([None, -2, 0, 7])
                     queue.enqueue(value)
@@ -47,6 +62,8 @@ class EvidenceTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(IndexError, "queue is empty"):
                         queue.dequeue()
+                if cls is IncrementalCircularArrayQueue:
+                    self.assertIn(queue.copied_elements - before, (0, 1))
                 self.assertEqual(queue.size, len(reference))
                 self.assertEqual(queue.is_empty(), not reference)
             while reference:
@@ -54,6 +71,51 @@ class EvidenceTests(unittest.TestCase):
             if cls is LinkedListQueue:
                 self.assertIsNone(queue.head)
                 self.assertIsNone(queue.tail)
+
+    def test_incremental_pending_overflow_regression(self):
+        queue = IncrementalCircularArrayQueue()
+        copies = []
+        for value in range(13):
+            before = queue.copied_elements
+            queue.enqueue(value)
+            copies.append(queue.copied_elements - before)
+        # The former pending buffer copied eight items on enqueue(12).
+        self.assertLessEqual(copies[12], 1)
+        self.assertLessEqual(max(copies), 1)
+        self.assertEqual([queue.dequeue() for _ in range(13)], list(range(13)))
+
+    def test_incremental_consecutive_growth(self):
+        queue = IncrementalCircularArrayQueue()
+        for value in range(257):
+            before = queue.copied_elements
+            queue.enqueue(value)
+            self.assertIn(queue.copied_elements - before, (0, 1))
+        self.assertEqual(queue.capacity_history, [4, 8, 16, 32, 64, 128, 256, 512])
+        self.assertEqual(queue.resize_events, 7)
+        self.assertEqual(queue.copied_elements, 253)
+        self.assertEqual([queue.dequeue() for _ in range(257)], list(range(257)))
+        self.assertEqual(queue.copied_elements, 253)
+
+    def test_incremental_wrapped_resize_drain_and_refill(self):
+        queue = IncrementalCircularArrayQueue()
+        for value in range(4):
+            queue.enqueue(value)
+        self.assertEqual([queue.dequeue(), queue.dequeue()], [0, 1])
+        queue.enqueue(None)
+        queue.enqueue(5)
+        queue.enqueue(6)  # Grow with old logical order [2, 3, None, 5].
+        self.assertEqual(queue.copied_elements, 1)
+        self.assertEqual(queue.dequeue(), 2)  # Migrated prefix.
+        self.assertEqual(queue.dequeue(), 3)  # Old ring, without copying.
+        queue.enqueue(7)  # Refill during migration, copying None.
+        self.assertEqual(queue.copied_elements, 2)
+        self.assertEqual([queue.dequeue() for _ in range(4)], [None, 5, 6, 7])
+        self.assertTrue(queue.is_empty())
+        self.assertEqual(queue.copied_elements, 2)
+        with self.assertRaisesRegex(IndexError, "^queue is empty$"):
+            queue.dequeue()
+        queue.enqueue(None)
+        self.assertIsNone(queue.dequeue())
 
     def test_exact_work(self):
         for cls in BASELINE_QUEUES:
@@ -66,17 +128,11 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(q.shifted_elements, 36 if cls is ShiftingArrayQueue else 0)
             expected_copies = (
                 0 if cls is LinkedListQueue
-                else 4 if cls is IncrementalCircularArrayQueue
+                else 5 if cls is IncrementalCircularArrayQueue
                 else 12
             )
-            expected_resizes = 0 if cls is LinkedListQueue else (
-                1 if cls is IncrementalCircularArrayQueue else 2
-            )
-            expected_history = (
-                [] if cls is LinkedListQueue
-                else [4, 8] if cls is IncrementalCircularArrayQueue
-                else [4, 8, 16]
-            )
+            expected_resizes = 0 if cls is LinkedListQueue else 2
+            expected_history = [] if cls is LinkedListQueue else [4, 8, 16]
             self.assertEqual(q.copied_elements, expected_copies)
             self.assertEqual(q.resize_events, expected_resizes)
             self.assertEqual(q.capacity_history, expected_history)
@@ -92,13 +148,14 @@ class EvidenceTests(unittest.TestCase):
         for graph in graphs:
             for source in range(len(graph)):
                 expected = reference_distances(graph, source)
+                order = reference_bfs_order(graph, source)
                 for cls in BASELINE_QUEUES:
                     distances, stats = bfs(graph, source, cls, True)
                     self.assertEqual(distances, expected)
                     reachable = sum(d >= 0 for d in expected)
                     self.assertEqual(stats["enqueues"], reachable)
                     self.assertEqual(stats["dequeues"], reachable)
-                    self.assertEqual(len(set(stats["visited"])), reachable)
+                    self.assertEqual(stats["visited"], order)
 
     def test_graph_generators(self):
         self.assertEqual(path_graph(4), [[1], [0, 2], [1, 3], [2]])
@@ -168,5 +225,8 @@ class EvidenceTests(unittest.TestCase):
         graph, stats = load_worm("data/raw/ssumlinks.txt")
         for source in (0, max(range(len(graph)), key=lambda v: len(graph[v]))):
             expected = reference_distances(graph, source)
+            order = reference_bfs_order(graph, source)
             for cls in BASELINE_QUEUES:
-                self.assertEqual(bfs(graph, source, cls), expected)
+                distances, stats = bfs(graph, source, cls, with_stats=True)
+                self.assertEqual(distances, expected)
+                self.assertEqual(stats["visited"], order)

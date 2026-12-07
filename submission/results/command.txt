@@ -1,0 +1,1 @@
+python -B -u -m t10.benchmark --workloads all --queues all --algorithms single,multi --modes all --warmups 2 --repetitions 5 --output-dir benchmarks/results/final/matrix

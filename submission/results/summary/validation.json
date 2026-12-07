@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "cases": 28,
+  "combinations": 112,
+  "queue_case_trials": 560,
+  "timing_trials": 2240,
+  "latency_rows": 2597520,
+  "operation_work_rows": 519504,
+  "traced_trials": 560,
+  "structural_rows": 1024,
+  "matched_occupancy_rows": 764,
+  "checks": [
+    "source and dataset hashes",
+    "independent deque reference and exact traversal",
+    "complete CSV schemas, keys and trial counts",
+    "raw timing and latency ranges",
+    "counter deltas and structural boundary agreement",
+    "recomputed timing, traced memory, latency and frontier summaries"
+  ]
+}

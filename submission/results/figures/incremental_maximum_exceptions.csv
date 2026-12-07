@@ -1,0 +1,11 @@
+workload,algorithm,queue,trial,rank,operation_index,operation,value,depth,occupancy_before,occupancy_after,capacity_before,capacity_after,reserved_slots_before,reserved_slots_after,shifted_elements,copied_elements,resize_occurred,migration_before,migration_after,migration_started,migration_finished,event,duration_ns
+grid-16x16,multi,CircularArrayQueue,1,1,66,enqueue,19,4,16,17,16,32,16,32,0,16,True,False,False,False,False,growth,1700
+grid-16x16,multi,IncrementalCircularArrayQueue,5,1,477,enqueue,103,13,11,12,32,32,32,32,0,0,False,False,False,False,False,ordinary,8200
+grid-16x16,single,CircularArrayQueue,5,1,66,enqueue,23,8,8,9,8,16,8,16,0,8,True,False,False,False,False,growth,1800
+grid-16x16,single,IncrementalCircularArrayQueue,2,1,0,enqueue,0,0,0,1,4,4,4,4,0,0,False,False,False,False,False,ordinary,2200
+grid-64x64,single,CircularArrayQueue,4,1,6094,dequeue,1782,81,46,45,64,64,64,64,0,0,False,False,False,False,False,ordinary,9000
+grid-64x64,single,IncrementalCircularArrayQueue,5,1,6317,enqueue,3297,84,43,44,64,64,64,64,0,0,False,False,False,False,False,ordinary,36900
+path-1024,multi,CircularArrayQueue,3,1,1094,dequeue,91,91,6,5,8,8,8,8,0,0,False,False,False,False,False,ordinary,2900
+path-1024,multi,IncrementalCircularArrayQueue,5,1,818,dequeue,68,68,6,5,8,8,8,8,0,0,False,False,False,False,False,ordinary,26200
+path-256,single,CircularArrayQueue,1,1,0,enqueue,0,0,0,1,4,4,4,4,0,0,False,False,False,False,False,ordinary,800
+path-256,single,IncrementalCircularArrayQueue,2,1,0,enqueue,0,0,0,1,4,4,4,4,0,0,False,False,False,False,False,ordinary,1100
